@@ -7,6 +7,25 @@ A monitoring dashboard for Huey tasks.
 pip install huey-dashboard
 ```
 
+The core package does not include a database driver or an ASGI server, so it
+won't add ones your app doesn't use. If your app doesn't already provide them,
+install the extras you need:
+
+| Extra        | Adds                                               | Use it when                                               |
+| ------------ | -------------------------------------------------- | --------------------------------------------------------- |
+| `asyncpg`    | `asyncpg`                                          | Your `db_url` starts with `postgresql+asyncpg://`         |
+| `psycopg`    | `psycopg[binary]`                                  | Your `db_url` starts with `postgresql+psycopg://`         |
+| `standalone` | `uvicorn[standard]`, `python-dotenv`, `websockets` | Your environment doesn't already have an ASGI server     |
+
+For example:
+
+```bash
+pip install "huey-dashboard[standalone,asyncpg]"
+```
+
+Real-time updates use WebSockets, so your ASGI server needs WebSocket support.
+Plain `uvicorn` doesn't include it; `uvicorn[standard]` does.
+
 ## Basic Usage
 
 ### 1. Initialize the Dashboard in your FastAPI app

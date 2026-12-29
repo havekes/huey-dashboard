@@ -23,14 +23,18 @@ keywords = ["huey", "dashboard", "monitoring", "tasks"]
 dependencies = [
     "fastapi>=0.135.1",
     "huey>=2.6.0",
-    "pydantic-settings>=2.13.1",
-    "psycopg[binary]>=3.2.0",
-    "python-dotenv>=1.2.2",
     "redis>=7.3.0",
     "sqlalchemy[asyncio]>=2.0.38",
+]
+
+[project.optional-dependencies]
+standalone = [
     "uvicorn[standard]>=0.41.0",
+    "python-dotenv>=1.2.2",
     "websockets>=16.0",
 ]
+psycopg = ["psycopg[binary]>=3.2.0"]
+asyncpg = ["asyncpg>=0.30.0"]
 
 [project.urls]
 Repository = "https://github.com/havekes/huey-dashboard"
